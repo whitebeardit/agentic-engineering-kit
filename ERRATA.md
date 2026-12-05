@@ -137,3 +137,20 @@ seu `AGENTS.md`, entre o build e os testes.
 **Rastro**: issue #31 (achada na reverificação do bump do livro *Cercando a IA* para a v0.5.8); lição L-055 do livro —
 conserto de uma afirmação varre todos os lugares que dizem a mesma coisa, não só o que a issue cita.
 
+
+## 2026-12-04 — falha de hook no Cursor e o lugar do `autoUpdate`
+
+**Onde**: `docs/cursor-paridade.md` (linha "Entrada que o hook não entende") e `docs/fases-checklist.md` (fase 5), nas
+tags até `kit--v0.6.1`.
+
+**O que estava publicado**: a tabela de paridade dizia que, sem `failClosed: true`, o padrão do Cursor é deixar a ação
+passar. O checklist da fase 5 listava `autoUpdate` ao lado de `allowManagedHooksOnly`, como chave da política
+gerenciada.
+
+**O que passou a valer** (`kit--v0.6.2`): a tabela separa os casos, pela documentação lida em 2026-12-04. Queda,
+timeout e exit diferente de 0 e 2 deixam passar sem a chave; JSON inválido ou resposta fora do schema bloqueia nos
+hooks de permissão, com ou sem ela. O checklist diz que `autoUpdate` é campo de cada catálogo registrado em
+`extraKnownMarketplaces`.
+
+**Se você tem a versão antiga**: nada a mudar na instalação. O `hooks.json` do kit já traz `failClosed: true` nos três
+hooks, e nenhum arquivo de configuração foi alterado.

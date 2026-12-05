@@ -16,7 +16,7 @@ O que difere é o formato de rules e de hooks — e o que o Cursor não consegue
 | Allowlist de comandos (`permissions.allow`) | `.claude/settings.json` | sem equivalente | `beforeShellExecution` bloqueia a lista negra; o resto passa pelo prompt de aprovação do Cursor |
 | Formatar `.cs` tocado | `PostToolUse` | `afterFileEdit` | — |
 | Managed settings / hooks gerenciados (fase 5) | sim | Team/Enterprise hooks (cloud) | — |
-| Entrada que o hook não entende (JSON inválido, vazio, sem `python3`) | exit 2 (nega) | `"failClosed": true` no `hooks.json` → nega; sem ele o padrão do Cursor é **fail-open** | — |
+| Entrada que o hook não entende (JSON inválido, vazio, sem `python3`) | exit 2 (nega) | `"failClosed": true` no `hooks.json` → nega. Sem ele, queda, timeout e exit diferente de 0 e 2 deixam a ação passar (**fail-open**); JSON inválido ou resposta fora do schema já bloqueia nos hooks de permissão — doc do Cursor lida em 2026-12-04, em `docs.grok.com/build/agents-window/hooks`, para onde `cursor.com/docs/hooks` redireciona | — |
 
 O matcher de edição do Claude Code é por nome exato: `Edit|Write|NotebookEdit` (até a v0.5.3 o kit escrevia `MultiEdit`, que a referência de hooks não lista, e deixava o `NotebookEdit` fora — issue #19). O que o agente escreve por `Bash` (`echo > arquivo`, `sed -i`) não passa pelo `protect-paths.sh`: passa pelo `guard-bash.sh`, que só nega os comandos da lista dele.
 
