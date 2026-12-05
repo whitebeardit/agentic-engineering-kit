@@ -31,7 +31,7 @@ Detalhe no vault `agentes-ia/processo-engenharia-com-agentes.md`. Nada avança s
 - [ ] Quebra de contrato falha no CI; refactor sem characterization bloqueado; sessão de agente reconstruível pelo log
 
 ## 5 · Harness e escala (mês 3–6)
-- [ ] Plugin já existe (`kit@whitebeard-kit`): foco em managed settings (`allowManagedHooksOnly`, `autoUpdate`); Writer/Reviewer em worktrees; evaluator com browser; GC semanal
+- [ ] Plugin já existe (`kit@whitebeard-kit`): foco em managed settings (`allowManagedHooksOnly`; `autoUpdate` como campo do catálogo registrado em `extraKnownMarketplaces`); Writer/Reviewer em worktrees; evaluator com browser; GC semanal
 - [ ] 2ª equipe operando; DORA não regrediu; nenhuma política depende de "lembrar"
 
 ## 6 · Contínua

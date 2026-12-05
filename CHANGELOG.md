@@ -1,5 +1,17 @@
 # Changelog
 
+## kit--v0.6.2 — 2026-12-04
+
+Duas frases de documento corrigidas contra a documentação relida em 04/12/2026, a pedido da revisão do livro
+*Cercando a IA*. Nenhum hook, agente, modelo ou código de laboratório muda.
+
+- **Falha de hook no Cursor (`docs/cursor-paridade.md`).** A linha dizia que, sem `failClosed: true`, o padrão é
+  deixar passar. A página atual separa os casos: queda, timeout e exit diferente de 0 e 2 deixam passar; JSON
+  inválido ou resposta fora do schema bloqueia nos hooks de permissão, com ou sem a chave. O `hooks.json` do kit já
+  traz `failClosed: true` nos três hooks e não muda. A página mudou de endereço; a linha diz qual.
+- **`autoUpdate` (`docs/fases-checklist.md`).** A fase 5 listava `autoUpdate` ao lado de `allowManagedHooksOnly`,
+  como se fosse chave da política. É campo de cada catálogo registrado em `extraKnownMarketplaces`.
+
 ## kit--v0.6.1 — 2026-11-22
 
 Registro de dois desvios do método na migração da v0.6.0, apontados pela revisão do livro *Cercando a IA*. Só
